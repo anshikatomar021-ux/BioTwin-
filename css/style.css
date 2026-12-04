@@ -1,0 +1,78 @@
+/* =========================================
+   DESIGN VARIABLES & THEMING
+   ========================================= */
+:root {
+    /* Color Palette */
+    --clr-black: #050505;
+    --clr-navy: #0a0f1a;
+    --clr-blue: #00d2ff;
+    --clr-blue-deep: #0044ff;
+    --clr-cyan: #00ffff;
+    --clr-green: #00ff88;
+    --clr-purple: #b000ff;
+    --clr-white: #ffffff;
+    --clr-text-main: #e0e0e0;
+    --clr-text-muted: #8a9bb3;
+
+    /* Glassmorphism */
+    --glass-bg: rgba(10, 15, 26, 0.4);
+    --glass-border: rgba(0, 255, 255, 0.1);
+    --glass-glow: 0 8px 32px 0 rgba(0, 210, 255, 0.15);
+    
+    /* Typography */
+    --font-heading: 'Rajdhani', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+/* =========================================
+   RESETS & GLOBAL STYLES
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--clr-black);
+    color: var(--clr-text-main);
+    overflow: hidden; /* Prevent scrolling, single page app feel */
+    height: 100vh;
+    width: 100vw;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+canvas#bg-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Behind everything */
+}
+
+/* =========================================
+   UTILITIES
+   ========================================= */
+.glass-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--glass-glow);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.active {
+    display: flex !important;
+}
