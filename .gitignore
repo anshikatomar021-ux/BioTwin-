@@ -20,3 +20,7 @@ Thumbs.db
 
 # Editor files
 .vscode/
+
+# Backend environment and dependencies
+server/.env
+server/node_modules/

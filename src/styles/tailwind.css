@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F4F3EB;
+  --color-ivory-soft: #FAF9F4;
+  --color-sage: #D8E3D8;
+  --color-botanical: #BDCAC1;
+  --color-forest: #263B30;
+  --color-forest-deep: #18271F;
+  --color-obsidian: #010201;
+  --color-lime: #C8DDB7;
+  --color-moss: #4E6156;
+  --color-amber-earth: #A96E44;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #F4F3EB;
+    color: #010201;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: #F4F3EB;
+    color: #010201;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.025em;
+  }
+}
+
+@layer components {
+  .bio-surface {
+    background-color: #FAF9F4;
+    border: 1px solid rgba(38, 59, 48, 0.14);
+    box-shadow: 0 1px 2px rgba(1, 2, 1, 0.03), 0 12px 32px -20px rgba(38, 59, 48, 0.18);
+  }
+
+  .bio-surface-sage {
+    background-color: rgba(216, 227, 216, 0.45);
+    border: 1px solid rgba(38, 59, 48, 0.14);
+  }
+
+  .bio-surface-dark {
+    background: linear-gradient(160deg, rgba(38, 59, 48, 0.96), rgba(17, 28, 22, 0.98));
+    border: 1px solid rgba(200, 221, 183, 0.18);
+    box-shadow: 0 24px 60px -28px rgba(1, 2, 1, 0.65);
+  }
+
+  .bio-input {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(38, 59, 48, 0.2);
+    background-color: #FFFFFF;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.925rem;
+    color: #010201;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+
+  .bio-input:focus {
+    border-color: #263B30;
+    box-shadow: 0 0 0 3px rgba(200, 221, 183, 0.5);
+  }
+
+  .bio-hairline {
+    border-color: rgba(38, 59, 48, 0.14);
+  }
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BioTwin AI | Living Digital Twin</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Background 3D Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- LANDING PAGE -->
+    <section id="landing-page" class="active">
+        <div class="hero-content">
+            <h1 class="glitch" data-text="Meet Your Living Digital Twin.">Meet Your Living Digital Twin.</h1>
+            <p class="subheading">Visualize your health. Predict your future. Understand your body like never before.</p>
+            <button id="initialize-btn" class="glow-btn">
+                <span class="btn-text">Initialize BioTwin</span>
+                <span class="btn-scan-line"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ONBOARDING WIZARD OVERLAY -->
+    <section id="onboarding-overlay" class="hidden">
+        <div class="glass-panel wizard-container">
+            <div class="wizard-header">
+                <h2>Initializing BioTwin</h2>
+                <div class="step-indicator">Step <span id="current-step">1</span> of 5</div>
+            </div>
+            
+            <div class="wizard-body">
+                <!-- Step 1: Basic Info -->
+                <div class="wizard-step active-step" id="step-1">
+                    <h3>Basic Information</h3>
+                    <div class="form-grid">
+                        <input type="text" id="ob-name" placeholder="Full Name" value="John Doe">
+                        <input type="number" id="ob-age" placeholder="Age" value="28">
+                        <select id="ob-gender">
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="number" id="ob-height" placeholder="Height (cm)" value="175">
+                        <input type="number" id="ob-weight" placeholder="Weight (kg)" value="82">
+                        <select id="ob-blood">
+                            <option value="O+">O+</option>
+                            <option value="A+">A+</option>
+                            <option value="B+">B+</option>
+                            <option value="AB+">AB+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 2: Lifestyle -->
+                <div class="wizard-step hidden" id="step-2">
+                    <h3>Lifestyle</h3>
+                    <div class="form-grid">
+                        <label>Sleep (Hours)</label>
+                        <input type="number" id="ob-sleep" value="5.5" step="0.5">
+                        
+                        <label>Daily Steps</label>
+                        <input type="number" id="ob-steps" value="3200" step="100">
+                        
+                        <label>Water Intake (L)</label>
+                        <input type="number" id="ob-water" value="1.5" step="0.1">
+                        
+                        <label>Stress Level (1-10)</label>
+                        <input type="range" id="ob-stress" min="1" max="10" value="7">
+                    </div>
+                </div>
+
+                <!-- Step 3: Medical -->
+                <div class="wizard-step hidden" id="step-3">
+                    <h3>Medical History</h3>
+                    <div class="checkbox-grid">
+                        <label><input type="checkbox" value="Diabetes" class="ob-condition"> Diabetes</label>
+                        <label><input type="checkbox" value="Hypertension" class="ob-condition"> Hypertension</label>
+                        <label><input type="checkbox" value="Asthma" class="ob-condition"> Asthma</label>
+                        <label><input type="checkbox" value="Heart Disease" class="ob-condition"> Heart Disease</label>
+                    </div>
+                </div>
+
+                <!-- Step 4: Nutrition -->
+                <div class="wizard-step hidden" id="step-4">
+                    <h3>Nutrition</h3>
+                    <div class="form-grid">
+                        <select id="ob-diet">
+                            <option value="mixed">Mixed</option>
+                            <option value="vegetarian">Vegetarian</option>
+                            <option value="vegan">Vegan</option>
+                        </select>
+                        <select id="ob-sugar">
+                            <option value="high">High Sugar Intake</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Step 5: Upload -->
+                <div class="wizard-step hidden" id="step-5">
+                    <h3>Upload Medical Reports</h3>
+                    <div class="drag-drop-zone" id="ob-upload-zone">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p>Drag & Drop PDFs (Optional)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="wizard-footer">
+                <button id="wizard-prev" class="btn hidden">Back</button>
+                <button id="wizard-next" class="btn glow-btn-small">Next Step</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- BODY SCAN ANIMATION OVERLAY -->
+    <section id="scan-overlay">
+        <div class="scan-container">
+            <div class="human-silhouette"></div>
+            <div class="scanner-line"></div>
+            <div class="scan-text-container">
+                <p id="loading-text">Analyzing...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN DASHBOARD -->
+    <section id="main-dashboard" class="hidden">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-dna logo-icon"></i>
+                <h2>BioTwin <span>AI</span></h2>
+            </div>
+            <nav class="side-nav">
+                <a href="#" class="nav-item active" data-target="dashboard"><i class="fa-solid fa-layer-group"></i> Dashboard</a>
+                <a href="#" class="nav-item" data-target="timeline"><i class="fa-solid fa-timeline"></i> Timeline</a>
+                <a href="#" class="nav-item" data-target="predictions"><i class="fa-solid fa-crystal-ball"></i> Simulator</a>
+                <a href="#" class="nav-item" data-target="medical-reports"><i class="fa-solid fa-file-medical"></i> Reports</a>
+                <a href="#" class="nav-item" data-target="ai-doctor"><i class="fa-solid fa-user-doctor"></i> AI Coach</a>
+                <a href="#" class="nav-item" id="export-btn"><i class="fa-solid fa-file-pdf"></i> Export Twin</a>
+                <a href="#" class="nav-item" id="reset-btn" style="margin-top:auto; color: #ff4444;"><i class="fa-solid fa-trash"></i> Reset Data</a>
+            </nav>
+        </aside>
+
+        <!-- Dynamic View Area -->
+        <div class="view-container">
+            
+            <!-- Dashboard View -->
+            <div id="view-dashboard" class="view-section active-view">
+                <!-- Center Stage (3D Body) -->
+                <main class="center-stage">
+                    <div id="3d-body-container"></div>
+                    <div class="health-score-overlay">
+                        <div class="main-score-circle">
+                            <span id="bind-overall-health">--</span>
+                            <small>Health Score</small>
+                        </div>
+                    </div>
+                </main>
+
+                <!-- Right Panels -->
+                <aside class="right-panels">
+                    <div class="glass-panel twin-panel">
+                        <h3><span id="bind-name">User</span>'s Digital Twin <button class="edit-btn"><i class="fa-solid fa-pen"></i></button></h3>
+                        <div class="metrics-grid">
+                            <div class="metric-card"><span class="label">Bio Age</span><span class="value"><span id="bind-bio-age">--</span> <span class="unit">yrs</span></span></div>
+                            <div class="metric-card"><span class="label">BMI</span><span class="value" id="bind-bmi">--</span></div>
+                            <div class="metric-card"><span class="label">Sleep Score</span><span class="value" id="bind-sleep-score">--</span></div>
+                            <div class="metric-card"><span class="label">Stress Score</span><span class="value" id="bind-stress-score">--</span></div>
+                            <div class="metric-card"><span class="label">Hydration</span><span class="value" id="bind-hydration">--%</span></div>
+                            <div class="metric-card"><span class="label">Activity</span><span class="value" id="bind-activity">--</span></div>
+                        </div>
+                    </div>
+                    <div class="glass-panel charts-panel">
+                        <h3>Overall Health</h3>
+                        <div class="chart-container">
+                            <canvas id="health-chart"></canvas>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Health Future Simulator -->
+            <div id="view-predictions" class="view-section hidden">
+                <div class="glass-panel full-panel simulator-panel">
+                    <h2><i class="fa-solid fa-dna"></i> Health Future Simulator</h2>
+                    <p class="subtitle">See how lifestyle changes impact your Digital Twin over the next 6 months.</p>
+                    
+                    <div class="simulator-layout">
+                        <!-- Controls -->
+                        <div class="sim-controls">
+                            <h3>Adjust Your Routine</h3>
+                            <div class="slider-group">
+                                <label>Weight: <span id="sim-val-weight">82</span> kg</label>
+                                <input type="range" id="sim-slider-weight" min="50" max="120" value="82" class="cyber-slider">
+                            </div>
+                            <div class="slider-group">
+                                <label>Sleep: <span id="sim-val-sleep">5.5</span> h</label>
+                                <input type="range" id="sim-slider-sleep" min="3" max="12" value="5.5" step="0.5" class="cyber-slider">
+                            </div>
+                            <div class="slider-group">
+                                <label>Steps: <span id="sim-val-steps">3200</span></label>
+                                <input type="range" id="sim-slider-steps" min="1000" max="20000" value="3200" step="500" class="cyber-slider">
+                            </div>
+                            <div class="slider-group">
+                                <label>Water: <span id="sim-val-water">1.5</span> L</label>
+                                <input type="range" id="sim-slider-water" min="0.5" max="5" value="1.5" step="0.1" class="cyber-slider">
+                            </div>
+                        </div>
+
+                        <!-- Divider -->
+                        <div class="sim-divider"><i class="fa-solid fa-arrow-right"></i></div>
+
+                        <!-- Results -->
+                        <div class="sim-results">
+                            <h3>Projected in 6 Months</h3>
+                            <div class="sim-result-card glow-green">
+                                <h4>Health Age</h4>
+                                <div class="transition-value">
+                                    <span class="old-val" id="sim-old-age">29</span> 
+                                    <i class="fa-solid fa-arrow-right"></i> 
+                                    <span class="new-val highlight-green" id="sim-new-age">25</span>
+                                </div>
+                            </div>
+                            <div class="sim-metrics-grid">
+                                <div class="sim-metric"><span class="label">Heart Health</span><span class="value pos" id="sim-proj-heart">+18%</span></div>
+                                <div class="sim-metric"><span class="label">Energy</span><span class="value pos" id="sim-proj-energy">+22%</span></div>
+                                <div class="sim-metric"><span class="label">Stress</span><span class="value neg" id="sim-proj-stress">-15%</span></div>
+                            </div>
+                            <button id="apply-sim-btn" class="glow-btn-small" style="margin-top: 1rem; width: 100%;">Apply as New Goal</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Coach View -->
+            <div id="view-ai-doctor" class="view-section hidden">
+                <div class="glass-panel full-panel">
+                    <h2>AI Wellness Coach</h2>
+                    <div class="coach-layout">
+                        <div class="coach-insights" id="coach-insights-container">
+                            <!-- Generated via JS -->
+                        </div>
+                        <div class="coach-recommendations" id="coach-recommendations-container">
+                            <!-- Generated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timeline View (Simplified for brevity, similar to before but updated dynamically via JS) -->
+            <div id="view-timeline" class="view-section hidden">
+                <div class="glass-panel full-panel">
+                    <h2>Living Health Timeline</h2>
+                    <div class="timeline-container" id="dynamic-timeline">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medical Reports (unchanged structure) -->
+            <div id="view-medical-reports" class="view-section hidden">
+                 <!-- Same as before -->
+                 <div class="glass-panel full-panel">
+                    <h2>Medical Report Analyzer</h2>
+                    <div class="drag-drop-zone" id="drag-drop-zone">
+                        <i class="fa-solid fa-file-pdf"></i>
+                        <p>Drag & Drop Medical Report (PDF)</p>
+                        <span>AI will automatically extract biometrics and update your Twin.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/TextPlugin.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom Scripts -->
+    <script src="js/state.js"></script>
+    <script src="js/calculations.js"></script>
+    <script src="js/three-setup.js"></script>
+    <script src="js/gsap-animations.js"></script>
+    <script src="js/charts-config.js"></script>
+    <script src="js/onboarding.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
